@@ -74,15 +74,16 @@ void LevelRenderer::renderLevel_hk(ScreenContext *screenContext, void *renderObj
 }
 
 void Selaura::InitHooks() {
+#if defined(__aarch64__) || defined(_M_ARM64)
+    // These signatures are x64 Windows patterns. Never scan for or install them
+    // in an ARM64 process; Android needs version-specific AArch64 signatures.
+    std::println("[Selaura] ARM64 hook installation is disabled: native signatures are not implemented yet.");
+    return;
+#else
     Minecraft_$ctor_hk = safetyhook::create_inline(
         FindSignature<"48 89 5C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 33 C4 48 89 45 ? 4D 8B E9 49 8B D8 4C 8B F2">(),
         abi::mpf_to_fn(&Minecraft::$ctor)
     );
-
-    // ClientInstance_$ctor_hk = safetyhook::create_inline(
-    //     find_signature<"48 89 5C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 33 C4 48 89 45 ? 49 8B F9 49 8B D8 4C 8B E2">(),
-    //     abi::mpf_to_fn(&ClientInstance::$ctor)
-    // );
 
     ScreenView_setupAndRender_hk = safetyhook::create_inline(
         FindSignature<"48 89 5C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 BC 24 ? ? ? ? 48 8B 05 ? ? ? ? 48 33 C4 48 89 85 ? ? ? ? 4C 8B FA">(),
@@ -93,4 +94,5 @@ void Selaura::InitHooks() {
         FindSignature<"48 8B C4 48 89 58 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70 ? 0F 29 78 ? 44 0F 29 40 ? 44 0F 29 48 ? 48 8B 05 ? ? ? ? 48 33 C4 48 89 85 ? ? ? ? 4D 8B E8 4C 8B E2 4C 8B F9">(),
         abi::mpf_to_fn(&LevelRenderer::renderLevel_hk)
     );
+#endif
 }
