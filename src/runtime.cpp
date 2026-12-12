@@ -1,13 +1,13 @@
 #include "runtime.hpp"
 
-#include <print>
+#include <spdlog/spdlog.h>
 
 #include "hooks/hooks.hpp"
 
 namespace Selaura {
     Runtime::Runtime(const RuntimeContext& ctx) {
-        std::println("[Selaura Runtime] Created runtime.");
-        std::println("[Selaura Runtime] Running on Minecraft Version: {}.{}.{}.{}",
+        spdlog::info("[Selaura Runtime] Created runtime.");
+        spdlog::info("[Selaura Runtime] Running on Minecraft Version: {}.{}.{}.{}",
             ctx.mVersionMajor,
             ctx.mVersionMinor,
             ctx.mVersionBuild,
