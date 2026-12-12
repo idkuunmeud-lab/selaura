@@ -49,11 +49,16 @@ CPMAddPackage(
         GIT_TAG master
 )
 
-CPMAddPackage(
-        NAME safetyhook
-        GITHUB_REPOSITORY cursey/safetyhook
-        GIT_TAG main
-)
+# SafetyHook explicitly supports Windows x86/x64 only. The Android ARM64
+# runtime currently has no hook backend, so do not build an incompatible
+# dependency into the Android target.
+if (NOT ANDROID)
+    CPMAddPackage(
+            NAME safetyhook
+            GITHUB_REPOSITORY cursey/safetyhook
+            GIT_TAG main
+    )
+endif ()
 
 CPMAddPackage(
         NAME glaze
@@ -81,7 +86,10 @@ target_link_libraries(selaura INTERFACE
         spdlog::spdlog
         GSL::gsl
         glm
-        safetyhook::safetyhook
         glaze::glaze
         magic_enum::magic_enum
 )
+
+if (NOT ANDROID)
+    target_link_libraries(selaura INTERFACE safetyhook::safetyhook)
+endif ()
