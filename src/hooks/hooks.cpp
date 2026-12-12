@@ -1,5 +1,7 @@
 #include "hooks.hpp"
 
+#include <spdlog/spdlog.h>
+
 #if !defined(__aarch64__) && !defined(_M_ARM64)
 #include <safetyhook.hpp>
 #include <../runtime.hpp>
