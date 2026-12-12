@@ -22,6 +22,11 @@ if (WIN32)
     endif ()
 
     add_compile_options(/await)
+elseif (ANDROID)
+    add_compile_definitions(SELAURA_ANDROID SELAURA_LINUX)
+    if (NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        message(FATAL_ERROR "Selaura: Android NDK Clang is required.")
+    endif ()
 elseif (UNIX)
     add_compile_definitions(SELAURA_LINUX)
     if (NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -58,8 +63,13 @@ add_compile_definitions(GIT_BRANCH="${GIT_BRANCH}")
 
 add_subdirectory(include)
 add_subdirectory(src)
-add_subdirectory(src-proxy)
-add_subdirectory(test)
+
+# The proxy loader and sample test plugin currently use Win32 APIs.
+# Keep them out of Android/Linux builds until platform-specific loaders exist.
+if (WIN32)
+    add_subdirectory(src-proxy)
+    add_subdirectory(test)
+endif ()
 
 if (MSVC)
     add_compile_options(/W4 /permissive- /wd4201 /wd4324)
