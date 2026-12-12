@@ -7,7 +7,6 @@ BOOL APIENTRY DllMain(HINSTANCE, DWORD, LPVOID) {
 #endif
 
 #include <api/imports.hpp>
-#include <print>
 #include "runtime.hpp"
 
 SELAURA_API void SelauraRuntimeInit(Selaura::RuntimeContext* ctx, std::function<void(Selaura::Runtime*)> load_mods) {
