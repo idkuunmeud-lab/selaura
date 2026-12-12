@@ -22,10 +22,8 @@ target_include_directories(selaura_runtime PRIVATE
         libhat
         gsl
         glm
-        safetyhook
         glaze
         magic_enum
-
         ${CMAKE_SOURCE_DIR}/src
 )
 
@@ -35,10 +33,14 @@ target_link_libraries(selaura_runtime PRIVATE
         libhat
         Microsoft.GSL::GSL
         glm
-        safetyhook::safetyhook
         glaze::glaze
         magic_enum::magic_enum
 )
+
+if (NOT ANDROID)
+    target_include_directories(selaura_runtime PRIVATE safetyhook)
+    target_link_libraries(selaura_runtime PRIVATE safetyhook::safetyhook)
+endif ()
 
 if (WIN32)
     target_link_libraries(selaura_runtime PRIVATE
