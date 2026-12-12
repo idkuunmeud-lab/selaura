@@ -1,12 +1,17 @@
 cmake_minimum_required(VERSION 3.28)
 project(selaura_runtime LANGUAGES CXX)
 
-add_library(selaura_runtime SHARED
+set(SELAURA_RUNTIME_SOURCES
         main.cpp
-        platform/windows.cpp
         runtime.cpp
         hooks/hooks.cpp
 )
+
+if (WIN32)
+    list(APPEND SELAURA_RUNTIME_SOURCES platform/windows.cpp)
+endif ()
+
+add_library(selaura_runtime SHARED ${SELAURA_RUNTIME_SOURCES})
 
 target_compile_definitions(selaura_runtime PRIVATE SELAURA_RUNTIME_EXPORTS)
 
@@ -33,6 +38,11 @@ target_link_libraries(selaura_runtime PRIVATE
         safetyhook::safetyhook
         glaze::glaze
         magic_enum::magic_enum
-        runtimeobject.lib
-        version.lib
 )
+
+if (WIN32)
+    target_link_libraries(selaura_runtime PRIVATE
+            runtimeobject.lib
+            version.lib
+    )
+endif ()
